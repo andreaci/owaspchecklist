@@ -1,0 +1,90 @@
+{
+ "index": "Index",
+ "menuAria": "Show or hide the index",
+ "menuTitle": "Show / hide index",
+ "filterPh": "Filter checklist, glossary...",
+ "filterAria": "Filter",
+ "chipTitle": "Level / XP / items done",
+ "reset": "Reset",
+ "resetTitle": "Clear all ticks",
+ "print": "Print",
+ "navAria": "Contents",
+ "loading": "Loading…",
+ "none": "No matches.",
+ "langLabel": "Language",
+ "loadErr": "Could not load {0}",
+ "loadBody": "This page builds itself from <code>{0}</code> in the same folder. Serve the folder over http(s), e.g. <code>python -m http.server</code>, instead of opening the file directly.",
+ "skip": "Skip ›",
+ "quoteAria": "Quote",
+ "navChecklist": "Checklist",
+ "navApp": "Appendices",
+ "final": "Final",
+ "level": "Level {0}",
+ "section": "Section {0}",
+ "rank0": "Not started",
+ "rank1": "Apprentice",
+ "rank2": "Defender",
+ "rank3": "Guardian",
+ "rank4": "Section cleared!",
+ "rank0b": "Ready to start",
+ "start": "Start",
+ "startHere": "Start here",
+ "begin": "Begin the quest",
+ "sChecks": "checks ticked",
+ "sSections": "sections cleared",
+ "sXp": "XP earned",
+ "sLevel": "level",
+ "sAch": "achievements",
+ "secBySec": "Section by section",
+ "progressHint": "Your progress so far. Click a row to jump to that level.",
+ "clickHint": "Click a row to jump to that level.",
+ "goLevel": "Go to level {0}",
+ "finalStep": "Final step",
+ "quest": "Quest complete!",
+ "finDone": "You cleared every section. Secure coding starts with these habits.",
+ "finPart": "{0} of {1} sections cleared — you can still go back and finish the rest.",
+ "backUnfinished": "Back to the first unfinished level",
+ "continueApp": "Continue to the appendices",
+ "azAria": "Glossary index",
+ "extended": "Extended",
+ "openGloss": "Open in glossary →",
+ "lvlCleared": "Level cleared!",
+ "nextLevel": "Next level ›",
+ "achievement": "Achievement: {0}",
+ "levelUp": "Level up!",
+ "reached": "You reached Lv {0}",
+ "lv": "Lv {0}",
+ "clearConfirm": "Clear all ticks?",
+ "prevAria": "Previous section",
+ "prevTitle": "Previous (←)",
+ "nextTitle": "Next (→)",
+ "startTitle": "Start: {0}",
+ "readyNext": "Level cleared! Next ›",
+ "nextTo": "Next: {0} ›",
+ "ach": {
+  "first": [
+   "First step",
+   "You ticked your first check"
+  ],
+  "ten": [
+   "Warm-up",
+   "10 checks done"
+  ],
+  "half": [
+   "Halfway there",
+   "{0} checks done"
+  ],
+  "one": [
+   "Level cleared",
+   "Your first section is complete"
+  ],
+  "seven": [
+   "On a roll",
+   "7 sections cleared"
+  ],
+  "all": [
+   "Secure Coder",
+   "Every section cleared!"
+  ]
+ }
+}

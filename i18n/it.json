@@ -1,0 +1,90 @@
+{
+ "index": "Indice",
+ "menuAria": "Mostra o nascondi l'indice",
+ "menuTitle": "Mostra / nascondi l'indice",
+ "filterPh": "Filtra checklist, glossario…",
+ "filterAria": "Filtro",
+ "chipTitle": "Livello / XP / controlli completati",
+ "reset": "Azzera",
+ "resetTitle": "Azzera tutte le spunte",
+ "print": "Stampa",
+ "navAria": "Contenuti",
+ "loading": "Caricamento…",
+ "none": "Nessun risultato.",
+ "langLabel": "Lingua",
+ "loadErr": "Impossibile caricare {0}",
+ "loadBody": "Questa pagina si costruisce da <code>{0}</code> nella stessa cartella. Servi la cartella via http(s), ad es. <code>python -m http.server</code>, invece di aprire direttamente il file.",
+ "skip": "Salta ›",
+ "quoteAria": "Citazione",
+ "navChecklist": "Checklist",
+ "navApp": "Appendici",
+ "final": "Finale",
+ "level": "Livello {0}",
+ "section": "Sezione {0}",
+ "rank0": "Non iniziato",
+ "rank1": "Apprendista",
+ "rank2": "Difensore",
+ "rank3": "Guardiano",
+ "rank4": "Sezione completata!",
+ "rank0b": "Pronto a iniziare",
+ "start": "Inizio",
+ "startHere": "Inizia da qui",
+ "begin": "Inizia la missione",
+ "sChecks": "controlli spuntati",
+ "sSections": "sezioni completate",
+ "sXp": "XP guadagnati",
+ "sLevel": "livello",
+ "sAch": "obiettivi",
+ "secBySec": "Sezione per sezione",
+ "progressHint": "I tuoi progressi finora. Clicca una riga per passare a quel livello.",
+ "clickHint": "Clicca una riga per passare a quel livello.",
+ "goLevel": "Vai al livello {0}",
+ "finalStep": "Passo finale",
+ "quest": "Missione compiuta!",
+ "finDone": "Hai completato tutte le sezioni. Lo sviluppo sicuro inizia da queste abitudini.",
+ "finPart": "{0} sezioni su {1} completate — puoi ancora tornare indietro e finire le altre.",
+ "backUnfinished": "Torna al primo livello da completare",
+ "continueApp": "Continua con le appendici",
+ "azAria": "Indice del glossario",
+ "extended": "Esteso",
+ "openGloss": "Apri nel glossario →",
+ "lvlCleared": "Livello completato!",
+ "nextLevel": "Livello successivo ›",
+ "achievement": "Obiettivo: {0}",
+ "levelUp": "Livello superiore!",
+ "reached": "Hai raggiunto Liv {0}",
+ "lv": "Liv {0}",
+ "clearConfirm": "Azzerare tutte le spunte?",
+ "prevAria": "Sezione precedente",
+ "prevTitle": "Precedente (←)",
+ "nextTitle": "Successivo (→)",
+ "startTitle": "Inizio: {0}",
+ "readyNext": "Livello completato! Avanti ›",
+ "nextTo": "Avanti: {0} ›",
+ "ach": {
+  "first": [
+   "Primo passo",
+   "Hai spuntato il tuo primo controllo"
+  ],
+  "ten": [
+   "Riscaldamento",
+   "10 controlli completati"
+  ],
+  "half": [
+   "A metà strada",
+   "{0} controlli completati"
+  ],
+  "one": [
+   "Livello completato",
+   "La tua prima sezione è completa"
+  ],
+  "seven": [
+   "In piena corsa",
+   "7 sezioni completate"
+  ],
+  "all": [
+   "Sviluppatore sicuro",
+   "Tutte le sezioni completate!"
+  ]
+ }
+}
