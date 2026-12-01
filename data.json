@@ -32,7 +32,13 @@
     "examples": [
      "A patient's record is visible to the patient and their doctor, not to other users.",
      "Passwords are stored as salted hashes, so a leaked database does not reveal them.",
-     "Traffic to the bank travels over HTTPS, so someone on the same Wi-Fi cannot read it."
+     "Traffic to the bank travels over HTTPS, so someone on the same Wi-Fi cannot read it.",
+     "An employee sees only the payslips of their own team, not the whole company's.",
+     "A backup is encrypted, so a lost tape or a stolen laptop does not expose the data.",
+     "Messages in a chat app are end-to-end encrypted: even the provider cannot read them.",
+     "Session identifiers never appear in URLs, so they do not leak through browser history or logs.",
+     "A support agent sees only the last four digits of a customer's card number.",
+     "API keys live in a secret store, not in the source code repository."
     ],
     "breaks": "An SQL injection dumps the users table, a log file with session identifiers is readable by everyone, or an error page shows a stack trace with the database password."
    },
@@ -47,7 +53,13 @@
     "examples": [
      "The price of an order is looked up on the server; editing a hidden form field does not change it.",
      "A downloaded update is verified with a checksum or signature before it is installed.",
-     "Audit logs cannot be edited by the person they describe."
+     "Audit logs cannot be edited by the person they describe.",
+     "A bank transfer is recorded once and cannot be altered afterwards, only reversed by a new entry.",
+     "A digital signature proves a document was not modified after it was signed.",
+     "Form fields are validated on the server: a negative quantity in the cart is rejected.",
+     "Database constraints and transactions keep the stock count and the orders consistent.",
+     "A package manager checks the hash of every dependency before installing it.",
+     "Logs are written to append-only storage, so an intruder cannot erase their traces."
     ],
     "breaks": "A user changes <code>price=49.00</code> to <code>0.01</code>, a cookie <code>role=user</code> is edited to <code>role=admin</code>, or a tampered library is loaded without checking its hash."
    },
@@ -62,7 +74,13 @@
     "examples": [
      "An online shop stays reachable during a sale.",
      "Nightly backups allow recovery after a failure or ransomware.",
-     "Rate limiting stops one client from exhausting the service for everyone else."
+     "Rate limiting stops one client from exhausting the service for everyone else.",
+     "A load balancer sends traffic to healthy servers when one of them fails.",
+     "A second data centre takes over automatically if the first one goes offline.",
+     "Uploads have size limits, so one huge file cannot fill the disk.",
+     "The password reset page is protected against automated floods of requests.",
+     "Certificates and licences are renewed before they expire, so the service does not stop.",
+     "Monitoring alerts the team when response times rise, before users notice."
     ],
     "breaks": "A flood of requests takes the site down, an unbounded upload fills the disk, or a malformed input crashes the process."
    }

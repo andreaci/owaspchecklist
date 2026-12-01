@@ -38,7 +38,7 @@ function intro(q){
 }
 var D0=null;
 function preSlide(D){var p=D.pre,q=D.meta,h=p.hue||340;
- var tri=p.triad.map(function(c){return '<article class="tri" style="--h:'+c.hue+'"><div class="tri-h"><span class="tile">'+c.icon+'</span><div><h4>'+c.title+'</h4><p class="tag2">'+c.tagline+'</p></div></div><p>'+c.definition+'</p><h5>'+E(T('examples'))+'</h5><ul>'+c.examples.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="breaks"><b>'+E(T('whenBreaks'))+'</b> '+c.breaks+'</div></article>'}).join('');
+ var tri=p.triad.map(function(c){return '<article class="tri" style="--h:'+c.hue+'"><div class="tri-h"><span class="tile">'+c.icon+'</span><div><h4>'+c.title+'</h4><p class="tag2">'+c.tagline+'</p></div></div><p>'+c.definition+'</p><h5>'+E(T('examples'))+'</h5><ul class="exs">'+c.examples.map(function(x,j){return '<li'+(j?'':' class="on"')+'>'+x+'</li>'}).join('')+'</ul><div class="exdots" aria-hidden="true">'+c.examples.map(function(x,j){return '<i'+(j?'':' class="on"')+'></i>'}).join('')+'</div><div class="breaks"><b>'+E(T('whenBreaks'))+'</b> '+c.breaks+'</div></article>'}).join('');
  return '<section class="slide fit pre" id="'+p.id+'" data-h="'+h+'" data-title="'+E(p.nav)+'"><div class="strip"><span>'+E(q.kicker)+' \u00B7 '+E(q.title)+' \u00B7 '+E(q.subtitle)+'</span><span class="lvl">'+E(T('prePill'))+'</span></div>'
   +'<section class="cat intro-cat" style="--h:'+h+'"><aside class="hero-card"><div class="in"><div class="tile">'+p.icon+'</div><p class="cn">'+E(T('prePill'))+'</p><h3>'+p.title+'</h3><div class="cia" aria-hidden="true">'+p.triad.map(function(c){return '<span>'+c.letter+'</span>'}).join('')+'</div><button id="pre-go" class="cta">'+E(T('continue'))+' <span aria-hidden="true">&darr;</span></button></div></aside>'
   +'<div class="ibody"><div class="itext">'+p.lead+'</div><h3 class="trih">'+p.triadTitle+'</h3><div class="itext">'+p.triadIntro+'</div><div class="tris">'+tri+'</div><div class="itext trifoot">'+p.outro+'</div></div></section></section>'}
@@ -222,6 +222,14 @@ addEventListener('wheel',function(e){
  e.preventDefault();var now=Date.now();
  if(now<lockT||now-innerT<350||(dir<0&&i===0))return;
  lockT=now+900;go(dir)},{passive:false});
+[].forEach.call(document.querySelectorAll('.tri'),function(t,k){
+ var li=t.querySelectorAll('.exs li'),dt=t.querySelectorAll('.exdots i'),n=li.length,i=0,paused=false;
+ if(n<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ function show(j){li[i].classList.remove('on');dt[i].classList.remove('on');i=j;li[i].classList.add('on');dt[i].classList.add('on')}
+ t.addEventListener('mouseenter',function(){paused=true});t.addEventListener('mouseleave',function(){paused=false});
+ [].forEach.call(dt,function(d,j){d.onclick=function(){show(j)}});
+ setTimeout(function(){setInterval(function(){if(!paused&&!document.hidden)show((i+1)%n)},4800)},k*1600);
+});
 achieve(stats.t,stats.cleared,0,true);hudUpdate();
 if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({behavior:'instant',block:'start'})}
 }

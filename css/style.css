@@ -227,7 +227,7 @@ blockquote.fq{margin:0}.fsig{margin-top:14px}
 @media print{.slide.fit{height:auto;display:block}.slide .checks,.scrollcard{overflow:visible}#hud,#toasts,.strip,.startrow{display:none}}
 /* introduction step, styled like a level */
 .ibody{min-height:0;overflow:auto;padding:24px 32px 40px;scrollbar-width:thin;scrollbar-color:var(--c) transparent}
-.itext{max-width:860px}.itext p{margin:.7em 0}.itext ul,.itext ol{padding-left:1.3em}.itext li{margin:.3em 0}
+.itext{max-width:none}.itext p{margin:.7em 0}.itext ul,.itext ol{padding-left:1.3em}.itext li{margin:.3em 0}
 .isum{margin-top:34px;padding-top:24px;border-top:1px dashed var(--line)}.isum .fstats{margin:16px 0}
 .hero-card .cta{padding:10px 18px;font-size:.95rem;margin-top:12px}
 .hero-card .tile svg{width:32px;height:32px}
@@ -253,3 +253,13 @@ blockquote.fq{margin:0}.fsig{margin-top:14px}
 @media(prefers-color-scheme:dark){.breaks{background:hsl(var(--h) 35% 18%)}}
 .trifoot{margin-top:6px}
 @media(max-width:1100px){.tris{grid-template-columns:1fr}}
+
+/* rotating examples */
+.tri .exs{list-style:none;margin:0;padding:0;display:grid}
+.exs li{grid-area:1/1;position:relative;opacity:0;transition:opacity .9s ease;margin:.35em 0;padding:2px 0 2px 1.1em;font-size:.92rem;line-height:1.5}
+.exs li::before{content:"\2022";position:absolute;left:0;color:var(--c)}
+.exs li.on{opacity:1}
+.exdots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.exdots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .3s,transform .3s}
+.exdots i.on{background:var(--c);transform:scale(1.35)}
+@media(prefers-reduced-motion:reduce){.tri .exs{display:block}.exs li{opacity:1;transition:none}.exdots{display:none}}

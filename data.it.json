@@ -32,7 +32,13 @@
     "examples": [
      "La cartella clinica di un paziente è visibile al paziente e al suo medico, non agli altri utenti.",
      "Le password sono memorizzate come hash con salt, quindi un database trafugato non le rivela.",
-     "Il traffico verso la banca viaggia su HTTPS, quindi chi è sulla stessa rete Wi-Fi non può leggerlo."
+     "Il traffico verso la banca viaggia su HTTPS, quindi chi è sulla stessa rete Wi-Fi non può leggerlo.",
+     "Un dipendente vede solo i cedolini del proprio team, non quelli di tutta l'azienda.",
+     "Un backup è cifrato, quindi un nastro perso o un laptop rubato non espone i dati.",
+     "I messaggi di una chat sono cifrati end-to-end: nemmeno il fornitore può leggerli.",
+     "Gli identificativi di sessione non compaiono mai negli URL, quindi non trapelano dalla cronologia del browser o dai log.",
+     "Un operatore del supporto vede solo le ultime quattro cifre della carta di un cliente.",
+     "Le chiavi API stanno in un secret store, non nel repository del codice sorgente."
     ],
     "breaks": "Una SQL injection estrae la tabella degli utenti, un file di log con identificativi di sessione è leggibile da tutti, oppure una pagina di errore mostra uno stack trace con la password del database."
    },
@@ -47,7 +53,13 @@
     "examples": [
      "Il prezzo di un ordine viene letto sul server; modificare un campo nascosto del modulo non lo cambia.",
      "Un aggiornamento scaricato viene verificato con un checksum o una firma prima di essere installato.",
-     "I log di audit non possono essere modificati da chi vi è descritto."
+     "I log di audit non possono essere modificati da chi vi è descritto.",
+     "Un bonifico viene registrato una sola volta e non può essere alterato in seguito, ma solo stornato con una nuova registrazione.",
+     "Una firma digitale dimostra che un documento non è stato modificato dopo la firma.",
+     "I campi dei moduli vengono validati sul server: una quantità negativa nel carrello viene rifiutata.",
+     "Vincoli e transazioni del database mantengono coerenti le giacenze e gli ordini.",
+     "Un gestore di pacchetti controlla l'hash di ogni dipendenza prima di installarla.",
+     "I log sono scritti su uno storage append-only, quindi un intruso non può cancellare le proprie tracce."
     ],
     "breaks": "Un utente cambia <code>price=49.00</code> in <code>0.01</code>, un cookie <code>role=user</code> viene modificato in <code>role=admin</code>, oppure viene caricata una libreria manomessa senza controllarne l'hash."
    },
@@ -62,7 +74,13 @@
     "examples": [
      "Un negozio online resta raggiungibile durante i saldi.",
      "I backup notturni permettono il ripristino dopo un guasto o un ransomware.",
-     "Il rate limiting impedisce a un solo client di esaurire il servizio per tutti gli altri."
+     "Il rate limiting impedisce a un solo client di esaurire il servizio per tutti gli altri.",
+     "Un load balancer invia il traffico ai server sani quando uno di essi si guasta.",
+     "Un secondo data center subentra automaticamente se il primo va offline.",
+     "I caricamenti hanno limiti di dimensione, quindi un solo file enorme non può riempire il disco.",
+     "La pagina di reimpostazione della password è protetta contro ondate automatiche di richieste.",
+     "Certificati e licenze vengono rinnovati prima della scadenza, così il servizio non si ferma.",
+     "Il monitoraggio avvisa il team quando i tempi di risposta aumentano, prima che se ne accorgano gli utenti."
     ],
     "breaks": "Un'ondata di richieste manda giù il sito, un caricamento senza limiti riempie il disco, oppure un input malformato manda in crash il processo."
    }
