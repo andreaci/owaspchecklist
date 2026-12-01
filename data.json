@@ -11,6 +11,64 @@
    "source": ""
   }
  },
+ "pre": {
+  "id": "protect",
+  "nav": "What to protect",
+  "title": "What do we need to protect?",
+  "hue": 340,
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>",
+  "lead": "<p><strong>Data.</strong> Every practice in this guide exists to protect the data an application stores, processes and sends and, through it, the people and the business that depend on that data.</p><p>Data comes in many shapes:</p><ul><li>customer records, personal and health information;</li><li>passwords, session identifiers, API keys and other secrets;</li><li>payments, orders and balances;</li><li>source code, configuration, logs and backups;</li><li>the service itself, which has to stay reachable.</li></ul>",
+  "triadTitle": "The CIA triad",
+  "triadIntro": "<p>Security is described with three properties, usually called the <strong>CIA triad</strong>. An attack, or simply a bug, breaks at least one of them.</p>",
+  "triad": [
+   {
+    "id": "confidentiality",
+    "letter": "C",
+    "hue": 265,
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 018 0v4\"/></svg>",
+    "title": "Confidentiality",
+    "tagline": "Only the right people can see it",
+    "definition": "Data can be read only by the people and systems that are allowed to. Secrets stay secret, in storage and in transit.",
+    "examples": [
+     "A patient's record is visible to the patient and their doctor, not to other users.",
+     "Passwords are stored as salted hashes, so a leaked database does not reveal them.",
+     "Traffic to the bank travels over HTTPS, so someone on the same Wi-Fi cannot read it."
+    ],
+    "breaks": "An SQL injection dumps the users table, a log file with session identifiers is readable by everyone, or an error page shows a stack trace with the database password."
+   },
+   {
+    "id": "integrity",
+    "letter": "I",
+    "hue": 150,
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.7 2.7L16 9.5\"/></svg>",
+    "title": "Integrity",
+    "tagline": "Nobody can change it unnoticed",
+    "definition": "Data stays accurate and complete, and changes only through authorized actions. Unauthorized modification is prevented or detected.",
+    "examples": [
+     "The price of an order is looked up on the server; editing a hidden form field does not change it.",
+     "A downloaded update is verified with a checksum or signature before it is installed.",
+     "Audit logs cannot be edited by the person they describe."
+    ],
+    "breaks": "A user changes <code>price=49.00</code> to <code>0.01</code>, a cookie <code>role=user</code> is edited to <code>role=admin</code>, or a tampered library is loaded without checking its hash."
+   },
+   {
+    "id": "availability",
+    "letter": "A",
+    "hue": 25,
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l3-8 4 16 3-8h4\"/></svg>",
+    "title": "Availability",
+    "tagline": "It is there when it is needed",
+    "definition": "Data and services can be used by authorized people whenever they need them, even under load, failure or attack.",
+    "examples": [
+     "An online shop stays reachable during a sale.",
+     "Nightly backups allow recovery after a failure or ransomware.",
+     "Rate limiting stops one client from exhausting the service for everyone else."
+    ],
+    "breaks": "A flood of requests takes the site down, an unbounded upload fills the disk, or a malformed input crashes the process."
+   }
+  ],
+  "outro": "<p>As you go through the checklist, ask yourself which of the three each item protects. Many protect more than one: input validation, for example, guards integrity (nobody can feed the application bad data) and confidentiality (nobody can use injection to read data they should not see).</p>"
+ },
  "intro": {
   "id": "introduction",
   "title": "Introduction",

@@ -235,3 +235,21 @@ blockquote.fq{margin:0}.fsig{margin-top:14px}
 .langsw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
 .top .langsw button{border:0;border-radius:0;padding:6px 11px;background:var(--bg);color:var(--mute);font-weight:700;font-size:.8rem}
 .top .langsw button.on{background:var(--acc);color:var(--onacc)}
+
+/* pre-introduction: what do we need to protect? */
+.dot.pre{--c:hsl(340 65% 48%)}.dot.pre span{display:grid;place-items:center}.dot.pre svg{width:16px;height:16px}
+.cia{display:flex;gap:8px;margin:10px 0 2px}.cia span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
+.cia span:nth-child(1){background:hsl(265 65% 50%)}.cia span:nth-child(2){background:hsl(150 60% 36%)}.cia span:nth-child(3){background:hsl(25 85% 48%)}
+.trih{margin:32px 0 6px;font-size:1.3rem}
+.tris{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.tri{--c:hsl(var(--h) 65% 45%);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px}
+@media(prefers-color-scheme:dark){.tri{--c:hsl(var(--h) 75% 62%)}}
+.tri-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}.tri .tile{width:46px;height:46px;border-radius:14px;flex:none}.tri .tile svg{width:24px;height:24px}
+.tri h4{margin:0;font-size:1.15rem}.tag2{margin:0;font-size:.82rem;color:var(--mute)}
+.tri p{margin:.4em 0}.tri h5{margin:14px 0 4px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.tri ul{margin:0;padding-left:1.1em}.tri li{margin:.35em 0;font-size:.9rem}
+.breaks{margin-top:auto;padding:9px 12px;border-radius:10px;background:hsl(var(--h) 70% 95%);font-size:.85rem;line-height:1.45}
+.tri .breaks{margin-top:16px}.breaks b{color:var(--c)}
+@media(prefers-color-scheme:dark){.breaks{background:hsl(var(--h) 35% 18%)}}
+.trifoot{margin-top:6px}
+@media(max-width:1100px){.tris{grid-template-columns:1fr}}

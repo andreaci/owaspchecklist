@@ -11,6 +11,64 @@
   },
   "kicker": "OWASP"
  },
+ "pre": {
+  "id": "protect",
+  "nav": "Cosa proteggere",
+  "title": "Cosa dobbiamo proteggere?",
+  "hue": 340,
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>",
+  "lead": "<p><strong>I dati.</strong> Ogni pratica di questa guida serve a proteggere i dati che un'applicazione memorizza, elabora e invia e, attraverso di essi, le persone e l'azienda che da quei dati dipendono.</p><p>I dati hanno molte forme:</p><ul><li>dati dei clienti, informazioni personali e sanitarie;</li><li>password, identificativi di sessione, chiavi API e altri segreti;</li><li>pagamenti, ordini e saldi;</li><li>codice sorgente, configurazione, log e backup;</li><li>il servizio stesso, che deve restare raggiungibile.</li></ul>",
+  "triadTitle": "La triade RID (CIA)",
+  "triadIntro": "<p>La sicurezza si descrive con tre proprietà, note come <strong>triade CIA</strong> (in italiano RID: Riservatezza, Integrità, Disponibilità). Un attacco, o semplicemente un bug, ne compromette almeno una.</p>",
+  "triad": [
+   {
+    "id": "confidentiality",
+    "letter": "R",
+    "hue": 265,
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 018 0v4\"/></svg>",
+    "title": "Riservatezza",
+    "tagline": "Solo le persone giuste possono vederli",
+    "definition": "I dati possono essere letti solo dalle persone e dai sistemi autorizzati. I segreti restano segreti, sia archiviati sia in transito.",
+    "examples": [
+     "La cartella clinica di un paziente è visibile al paziente e al suo medico, non agli altri utenti.",
+     "Le password sono memorizzate come hash con salt, quindi un database trafugato non le rivela.",
+     "Il traffico verso la banca viaggia su HTTPS, quindi chi è sulla stessa rete Wi-Fi non può leggerlo."
+    ],
+    "breaks": "Una SQL injection estrae la tabella degli utenti, un file di log con identificativi di sessione è leggibile da tutti, oppure una pagina di errore mostra uno stack trace con la password del database."
+   },
+   {
+    "id": "integrity",
+    "letter": "I",
+    "hue": 150,
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.7 2.7L16 9.5\"/></svg>",
+    "title": "Integrità",
+    "tagline": "Nessuno può modificarli senza che ce ne si accorga",
+    "definition": "I dati restano accurati e completi e cambiano solo tramite azioni autorizzate. Le modifiche non autorizzate vengono impedite o rilevate.",
+    "examples": [
+     "Il prezzo di un ordine viene letto sul server; modificare un campo nascosto del modulo non lo cambia.",
+     "Un aggiornamento scaricato viene verificato con un checksum o una firma prima di essere installato.",
+     "I log di audit non possono essere modificati da chi vi è descritto."
+    ],
+    "breaks": "Un utente cambia <code>price=49.00</code> in <code>0.01</code>, un cookie <code>role=user</code> viene modificato in <code>role=admin</code>, oppure viene caricata una libreria manomessa senza controllarne l'hash."
+   },
+   {
+    "id": "availability",
+    "letter": "D",
+    "hue": 25,
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l3-8 4 16 3-8h4\"/></svg>",
+    "title": "Disponibilità",
+    "tagline": "Ci sono quando servono",
+    "definition": "I dati e i servizi possono essere usati dalle persone autorizzate ogni volta che servono, anche sotto carico, in caso di guasto o di attacco.",
+    "examples": [
+     "Un negozio online resta raggiungibile durante i saldi.",
+     "I backup notturni permettono il ripristino dopo un guasto o un ransomware.",
+     "Il rate limiting impedisce a un solo client di esaurire il servizio per tutti gli altri."
+    ],
+    "breaks": "Un'ondata di richieste manda giù il sito, un caricamento senza limiti riempie il disco, oppure un input malformato manda in crash il processo."
+   }
+  ],
+  "outro": "<p>Mentre scorri la checklist, chiediti quale delle tre proprietà protegge ciascuna voce. Molte ne proteggono più di una: la validazione dell'input, per esempio, tutela l'integrità (nessuno può dare in pasto all'applicazione dati errati) e la riservatezza (nessuno può usare un'injection per leggere dati che non dovrebbe vedere).</p>"
+ },
  "intro": {
   "id": "introduction",
   "title": "Introduzione",
