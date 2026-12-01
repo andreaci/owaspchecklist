@@ -263,3 +263,10 @@ blockquote.fq{margin:0}.fsig{margin-top:14px}
 .exdots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .3s,transform .3s}
 .exdots i.on{background:var(--c);transform:scale(1.35)}
 @media(prefers-reduced-motion:reduce){.tri .exs{display:block}.exs li{opacity:1;transition:none}.exdots{display:none}}
+
+/* align the three CIA cards row by row (header, definition, label, examples, dots, "when it breaks") */
+@supports (grid-template-rows:subgrid){
+.tri{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
+.tri .breaks{margin-top:14px;align-self:stretch}
+.tri>p{align-self:start}
+}
